@@ -11,7 +11,7 @@ def make_splash(target, source, env):
         file.write(f"""\
 #include "core/math/color.h"
 
-static const Color boot_splash_bg_color = Color(0.059, 0.071, 0.086);
+static const Color boot_splash_bg_color = Color(0.039, 0.082, 0.188);
 inline constexpr const unsigned char boot_splash_png[] = {{
 	{methods.format_buffer(buffer, 1)}
 }};

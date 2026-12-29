@@ -28,10 +28,10 @@ for f in glob.glob(p('editor', 'translations', 'editor', '*.po')):
         if e.msgid in changed: e.msgid = swap(e.msgid); e.msgstr = re.sub(r'Godot(?: Engine)?', NAME, e.msgstr); hit += 1
     if hit: po.save(f); done += hit
 print(done, 'translations renamed')
-# Colours: graphite and amber
+# Colours: midnight blue and sky blue
 f = p('editor', 'themes', 'editor_theme_manager.cpp'); s = read(f)
-s, n = re.subn(r'(\} else \{ // Default\s+preset_accent_color = )Color\([^)]*\);(\s+preset_base_color = )Color\([^)]*\);', r'\1Color(0.941, 0.635, 0.231);\2Color(0.125, 0.137, 0.157);', s); assert n == 1 or 'Color(0.941, 0.635' in s; write(f, s)
-f = p('main', 'main_builders.py'); s = read(f); s = s.replace('boot_splash_bg_color = Color(0.14, 0.14, 0.14)', 'boot_splash_bg_color = Color(0.059, 0.071, 0.086)'); write(f, s)
+s, n = re.subn(r'(\} else \{ // Default\s+preset_accent_color = )Color\([^)]*\);(\s+preset_base_color = )Color\([^)]*\);', r'\1Color(0.431, 0.776, 1.0);\2Color(0.078, 0.125, 0.231);', s); assert n == 1 or 'Color(0.431, 0.776' in s; write(f, s)
+f = p('main', 'main_builders.py'); s = read(f); s, n = re.subn(r'boot_splash_bg_color = Color\([^)]*\)', 'boot_splash_bg_color = Color(0.039, 0.082, 0.188)', s); assert n == 1; write(f, s)
 # Pictures
 for a, b in [('app_icon.png', 'main/app_icon.png'), ('splash.png', 'main/splash.png'), ('Godot.svg', 'editor/icons/Godot.svg'), ('mono.svg', 'editor/icons/GodotMonochrome.svg'), ('Godot.svg', 'editor/icons/GodotFile.svg'), ('Logo.svg', 'editor/icons/Logo.svg'), ('TitleBarLogo.svg', 'editor/icons/TitleBarLogo.svg'), ('icon.svg', 'editor/icons/DefaultProjectIcon.svg'), ('icon.svg', 'misc/logo/icon.svg'), ('Logo.svg', 'misc/logo/logo.svg'), ('Logo.svg', 'misc/dist/html/logo.svg')]: shutil.copy(os.path.join(here, a), p(b))
 im = Image.open(os.path.join(here, 'icon_256.png')).convert('RGBA')

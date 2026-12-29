@@ -8,7 +8,7 @@ ML Engine est construit sur [Godot Engine](https://godotengine.org) 4.8 (licence
 
 ## Ce qui est propre à ML Engine
 
-- `mlengine/brand` : logo, couleurs et script d'identité
+- `mlengine/brand` : logo, couleurs et script d'identité ([charte graphique](mlengine/brand/charter.png))
 - `mlengine/demos/rue` : une rue au crépuscule après la pluie, réglable dans l'inspecteur (étages, eau au sol, fenêtres allumées)
 
 Le reste du code vient de Godot 4.8-stable, avec le moins de changements possible, pour pouvoir suivre ses mises à jour.
